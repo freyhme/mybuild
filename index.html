@@ -39,10 +39,15 @@ button,input,select{font:inherit}
 .ph::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .eh{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s4);flex-wrap:wrap}
 .eh .in{margin:0;flex:1;min-width:140px;font-weight:600}
-.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--hero);color:#fff;font-weight:700;font-size:var(--fs-btn);display:grid;place-items:center;box-shadow:0 0 0 3px var(--tint)}
-.chip{font-size:var(--fs-xs);font-weight:600;padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--mut);white-space:nowrap}
-.chip.ok{background:var(--okbg);color:var(--okfg)}
-.chip.warn{background:var(--warnbg);color:var(--warnfg)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--hero);color:#fff;font-weight:700;font-size:var(--fs-btn);display:grid;place-items:center}
+.num.ok{background:var(--okfg);color:var(--okbg)}
+.num.warn{background:var(--warnfg);color:var(--warnbg)}
+.mn{position:relative;flex:none}
+.mn summary{list-style:none;display:grid;place-items:center;width:var(--h-ctl);height:var(--h-ctl);border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);cursor:pointer;font-size:20px;line-height:1}
+.mn summary::-webkit-details-marker{display:none}
+.ml{position:absolute;right:0;top:calc(100% + 4px);z-index:5;display:grid;gap:var(--s1);min-width:160px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-ctl)}
+.ml .sm{text-align:left;border-color:transparent}
+.ml .rm{color:var(--err)}
 
 /* Slot foto */
 .two{display:grid;grid-template-columns:1.7fr 1fr;gap:var(--s4)}
@@ -56,6 +61,8 @@ canvas:active{cursor:grabbing}
 .pick{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s1);width:100%;border:0;background:transparent;color:var(--blue);font-size:var(--fs-btn);font-weight:600;cursor:pointer;text-align:center;padding:var(--s2)}
 .pick::before{content:"+";display:grid;place-items:center;width:38px;height:38px;margin-bottom:var(--s1);border-radius:50%;background:var(--blue);color:#fff;font-size:24px;line-height:1;font-weight:500}
 .pick:hover{background:var(--tint)}
+.del{display:none;position:absolute;top:var(--s2);right:var(--s2);width:40px;height:40px;place-items:center;border:0;border-radius:50%;background:rgba(15,23,42,.65);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.has .del{display:grid}
 .pick small{font-weight:400;color:var(--mut);font-size:var(--fs-xs);line-height:1.4}
 .has .pick{display:none}
 .ctl{display:none;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
@@ -68,7 +75,6 @@ canvas:active{cursor:grabbing}
 .sm{min-height:var(--h-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-ctl);padding:var(--s2) 14px;cursor:pointer;font-size:var(--fs-btn);font-weight:500}
 .sm:hover:not(:disabled){border-color:var(--blue);background:var(--tint)}
 .sm:disabled{opacity:.4;cursor:not-allowed}
-.mv{min-width:var(--h-ctl);padding:var(--s2) 0}
 .add{width:100%;min-height:48px;border:2px dashed color-mix(in srgb,var(--blue) 45%,var(--line));color:var(--blue);font-weight:600;margin-bottom:var(--s4)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .in{width:100%;min-height:var(--h-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-ctl);padding:10px var(--s3);margin-bottom:var(--s4);font-size:var(--fs-md)}
@@ -86,13 +92,12 @@ canvas:active{cursor:grabbing}
 .chk .hint{margin:var(--s1) 0 0}
 
 /* Dock unduh */
-.dock{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:var(--s3) 0;border-top:1px solid var(--line);box-shadow:0 -8px 16px -8px rgba(15,23,42,.12)}
-.go{width:100%;min-height:52px;border:0;border-radius:var(--r-ctl);background:var(--btn);color:#fff;font-size:var(--fs-lg);font-weight:600;padding:var(--s3);cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.3);transition:background .15s}
+.dock{margin:var(--s5) 0 var(--s4);padding:var(--s4) 0 0;border-top:1px solid var(--line)}
+.go{width:100%;min-height:52px;border:0;border-radius:var(--r-ctl);background:var(--btn);color:#fff;font-size:var(--fs-lg);font-weight:600;padding:var(--s3);cursor:pointer;transition:background .15s}
 .go:hover:not(:disabled){background:var(--btnh)}
-.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.go:disabled{opacity:.45;cursor:not-allowed}
 .priv{font-size:var(--fs-sm);color:var(--mut);margin:var(--s2) 0 0}
-#sv{margin:var(--s4) 0 0}
-#clr{color:var(--err);background:transparent;border-color:transparent;padding-left:0;text-decoration:underline}
+#clr{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--err);background:transparent;border-color:transparent;padding-left:0;text-decoration:underline}
 
 /* Pratinjau */
 .stick{position:sticky;top:var(--s4);max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:var(--s4)}
@@ -101,7 +106,12 @@ canvas:active{cursor:grabbing}
 .page>*{position:absolute}
 .page .t{left:0;right:0;text-align:center}
 .page img{border:.2cqw solid #cbd5e1;object-fit:cover;background:#f1f5f9}
-.cap{text-align:center;color:var(--mut);font-size:var(--fs-sm);margin:var(--s3) 0 0}
+summary.ph{cursor:pointer;list-style:none;min-height:var(--h-ctl)}
+summary.ph::-webkit-details-marker{display:none}
+summary.ph::after{content:"▾";margin-left:auto;color:var(--mut)}
+.stick[open] summary.ph::after{content:"▴"}
+.stick:not([open]) .ph{margin-bottom:0}
+#pc{font-weight:400;color:var(--mut);font-size:var(--fs-sm)}
 @media (max-width:420px){.hero h1{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -120,31 +130,31 @@ canvas:active{cursor:grabbing}
         <h2 class="ph">Pengaturan cetak</h2>
         <span class="f" id="perl">Orang per halaman</span>
         <div class="seg" role="radiogroup" aria-labelledby="perl">
-          <label><input type="radio" name="per" value="3"><span>3<small>KTP ukuran asli</small></span></label>
-          <label><input type="radio" name="per" value="4" checked><span>4<small>KTP ukuran asli</small></span></label>
-          <label><input type="radio" name="per" value="5"><span>5<small>sedikit lebih kecil</small></span></label>
+          <label><input type="radio" name="per" value="3"><span>3<small>longgar</small></span></label>
+          <label><input type="radio" name="per" value="4" checked><span>4<small>disarankan</small></span></label>
+          <label><input type="radio" name="per" value="5"><span>5<small>lebih kecil</small></span></label>
         </div>
-        <p class="hint">Pilih 4 jika ingin hemat kertas tanpa mengecilkan KTP.</p>
-        <label class="f" for="perlu">Keperluan (opsional)</label>
+        <p class="hint">Pilihan 3 dan 4 mencetak KTP ukuran asli. Pilihan 4 paling hemat kertas.</p>
+        <label class="f" for="perlu">Keperluan (opsional, tercetak di tiap halaman)</label>
         <input class="in" id="perlu" autocomplete="off" maxlength="60" placeholder="Contoh: pendataan anggota">
-        <label class="chk"><input type="checkbox" id="wm"><span><b>Tambah watermark pada foto KTP</b><span class="hint" style="margin:0">Disarankan bila PDF dikirim ke pihak lain. Teks: “Hanya untuk keperluan Anda”.</span></span></label>
+        <label class="chk"><input type="checkbox" id="wm"><span><b>Watermark pada foto KTP</b><span class="hint" style="margin:0">Disarankan bila PDF dikirim ke pihak lain. Teksnya mengikuti isi keperluan.</span></span></label>
       </section>
       <div class="dock">
         <button class="go" id="go" type="button" disabled>Unduh PDF</button>
         <p class="priv" id="st" role="status"></p>
       </div>
-      <p class="priv" id="sv" role="status">Foto dan isian disimpan otomatis di browser perangkat ini, tidak diunggah ke mana pun.</p>
       <button class="sm" id="clr" type="button">Hapus data tersimpan</button>
     </div>
     <aside>
-      <div class="stick"><h2 class="ph">Pratinjau</h2><div class="pages" id="pages"></div><p class="cap">Pratinjau halaman A4</p></div>
+      <details class="stick" id="pv"><summary class="ph">Pratinjau <span id="pc"></span></summary><div class="pages" id="pages"></div></details>
     </aside>
   </div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const MAX=15*1024*1024,MAXN=12;
+if(matchMedia('(min-width:901px)').matches)$('#pv').open=true;
+const MAX=15*1024*1024,MAXN=Infinity;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const deb=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
 const perN=()=>+document.querySelector('input[name=per]:checked').value;
@@ -254,7 +264,7 @@ function Slot(root,W,H,onChange){
   }};
 }
 
-const slotHTML=(t,c,b)=>`<div class="slot ${c}"><div class="lab">${t}</div><div class="frame"><canvas aria-label="Area potong ${t}"></canvas><button class="pick" type="button">${b}<small>Ketuk atau seret foto ke sini<br>JPG, PNG, WebP, HEIC, maks. 15 MB</small></button></div><div class="ctl"><button class="sm rot" type="button">Putar</button><input class="zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom ${t}"><button class="sm chg" type="button">Ganti</button><button class="sm del" type="button">Hapus</button></div><input type="file" accept="image/*,.heic,.heif" hidden><p class="msg" role="alert"></p></div>`;
+const slotHTML=(t,c,b)=>`<div class="slot ${c}"><div class="lab">${t}</div><div class="frame"><canvas aria-label="Area potong ${t}"></canvas><button class="pick" type="button">${b}<small>Ketuk atau seret foto ke sini<br>JPG, PNG, WebP, HEIC, maks. 15 MB</small></button><button class="del" type="button" aria-label="Hapus foto ${t}">×</button></div><div class="ctl"><button class="sm rot" type="button">Putar</button><input class="zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom ${t}"><button class="sm chg" type="button">Ganti</button></div><input type="file" accept="image/*,.heic,.heif" hidden><p class="msg" role="alert"></p></div>`;
 
 const entries=[];let uid=0;
 const DB={
@@ -263,7 +273,10 @@ const DB={
   async set(v){const db=await this.open();return new Promise((ok,no)=>{const t=db.transaction('s','readwrite');t.objectStore('s').put(v,'draft');t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})},
   async clear(){const db=await this.open();return new Promise((ok,no)=>{const t=db.transaction('s','readwrite');t.objectStore('s').delete('draft');t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 };
-const svMsg=t=>{$('#sv').textContent=t};
+let saveTxt='Tersimpan otomatis di perangkat ini, tidak diunggah.',rd='';
+const stLine=()=>{$('#st').textContent=(rd?rd+' ':'')+saveTxt};
+const svMsg=t=>{saveTxt=t;stLine()};
+document.addEventListener('click',ev=>document.querySelectorAll('.mn[open]').forEach(m=>{if(!m.contains(ev.target))m.open=false}));
 let restoring=true,q=Promise.resolve();
 async function doSave(){
   if(restoring)return;
@@ -274,7 +287,7 @@ async function doSave(){
     if(empty)await DB.clear();
     else{
       await DB.set({v:1,per:perN(),perlu:$('#perlu').value,wm:$('#wm').checked,es});
-      svMsg('Tersimpan otomatis di perangkat ini pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'.');
+      svMsg('Tersimpan otomatis pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'.');
     }
   }catch(x){svMsg('Penyimpanan otomatis tidak tersedia di browser ini. Data akan hilang jika halaman ditutup.')}
 }
@@ -291,14 +304,13 @@ function refresh(e){
 function addEntry(){
   if(entries.length>=MAXN)return;
   const el=document.createElement('section');el.className='card';
-  el.innerHTML=`<div class="eh"><span class="num"></span><input class="in nm" autocomplete="off" maxlength="60" placeholder="Nama (opsional)" aria-label="Nama"><span class="chip"></span><button class="sm mv up" type="button" aria-label="Naikkan urutan">▲</button><button class="sm mv dn" type="button" aria-label="Turunkan urutan">▼</button><button class="sm rm" type="button">Hapus</button></div><div class="two">${slotHTML('Foto KTP (depan)','k','Pilih foto KTP')}${slotHTML('Pas foto 3:4','p','Pilih pas foto')}</div>`;
+  el.innerHTML=`<div class="eh"><span class="num"></span><input class="in nm" autocomplete="off" maxlength="60" placeholder="Nama (opsional)" aria-label="Nama"><details class="mn"><summary aria-label="Menu orang">⋯</summary><div class="ml"><button class="sm up" type="button">Naikkan</button><button class="sm dn" type="button">Turunkan</button><button class="sm rm" type="button">Hapus orang</button></div></details></div><div class="two">${slotHTML('Foto KTP (depan)','k','Pilih foto KTP')}${slotHTML('Pas foto 3:4','p','Pilih pas foto')}</div>`;
   const e={id:++uid,el,pk:'',pp:'',dk:'',dp:''};
   const upd=deb(()=>{refresh(e);render()},120);
   const ch=()=>{render();upd();sv()};
   e.ktp=Slot(el.querySelector('.slot.k'),1000,631,ch);
   e.pas=Slot(el.querySelector('.slot.p'),600,800,ch);
   e.nm=el.querySelector('.nm');e.nm.oninput=()=>{render();sv()};
-  e.chip=el.querySelector('.chip');
   const mv=d=>{
     const i=entries.indexOf(e),j=i+d;if(j<0||j>=entries.length)return;
     entries.splice(i,1);entries.splice(j,0,e);
@@ -310,7 +322,7 @@ function addEntry(){
   el.querySelector('.dn').onclick=()=>mv(1);
   const rm=el.querySelector('.rm');let t=0;
   rm.onclick=()=>{
-    if(!t){rm.textContent='Yakin hapus?';t=setTimeout(()=>{t=0;rm.textContent='Hapus'},3000);return}
+    if(!t){rm.textContent='Yakin hapus?';t=setTimeout(()=>{t=0;rm.textContent='Hapus orang'},3000);return}
     clearTimeout(t);entries.splice(entries.indexOf(e),1);el.remove();renumber();render();sv();
   };
   entries.push(e);$('#list').appendChild(el);renumber();render();
@@ -356,13 +368,16 @@ function render(){
   });
   entries.forEach(e=>{
     const k=e.ktp.ready(),p=e.pas.ready();
-    e.chip.className='chip '+(k&&p?'ok':(k||p)?'warn':'');
-    e.chip.textContent=k&&p?'Lengkap':k?'Kurang pas foto':p?'Kurang foto KTP':'Belum diisi';
+    const nb=e.el.querySelector('.num');
+    nb.className='num '+(k&&p?'ok':(k||p)?'warn':'');
+    nb.setAttribute('aria-label','Orang '+nb.textContent+': '+(k&&p?'lengkap':k?'kurang pas foto':p?'kurang foto KTP':'belum diisi'));
   });
   const bad=entries.length-ok.length;
   $('#go').disabled=!ok.length;
   $('#go').textContent=ok.length?'Unduh PDF ('+ok.length+' orang, '+pages+' halaman)':'Unduh PDF';
-  $('#st').textContent=ok.length?(ok.length+' orang siap dicetak'+(bad?'. '+bad+' belum lengkap dan tidak ikut dicetak.':'.')):'Lengkapi foto KTP dan pas foto minimal satu orang.';
+  $('#pc').textContent=ok.length?'('+pages+' halaman)':'';
+  rd=ok.length?(ok.length+' orang siap dicetak'+(bad?', '+bad+' belum lengkap dan tidak ikut dicetak.':'.')):'Lengkapi foto KTP dan pas foto minimal satu orang.';
+  stLine();
 }
 const all=deb(()=>{entries.forEach(refresh);render()},200);
 $('#perlu').oninput=()=>{render();all();sv()};
@@ -411,7 +426,7 @@ $('#go').onclick=()=>{
         if(s.p)await e.pas.restore(s.p);
       }
       entries.forEach(refresh);
-      svMsg('Data sebelumnya dipulihkan. Tersimpan otomatis di perangkat ini.');
+      svMsg('Data sebelumnya dipulihkan.');
     }
   }catch(x){}
   if(!entries.length)addEntry();
