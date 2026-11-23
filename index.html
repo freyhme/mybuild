@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF KTP dan pas foto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F4F6FA;--surface:#fff;--ink:#0f172a;--mut:#5b6b82;--line:#d9e1ed;--navy:#172554;--blue:#2563EB;--btn:#1d4ed8;--tint:#eef4ff;--err:#b91c1c;--okbg:#dcfce7;--okfg:#166534;--warnbg:#fef3c7;--warnfg:#92400e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--surface:#111a2e;--ink:#e5e9f2;--mut:#9aa8bf;--line:#243352;--navy:#dbe4ff;--blue:#7aa2f7;--btn:#2f5fd0;--tint:#16233f;--err:#f87171;--okbg:#12361f;--okfg:#86efac;--warnbg:#3a2a0b;--warnfg:#fcd34d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1120;--surface:#111a2e;--ink:#e5e9f2;--mut:#9aa8bf;--line:#243352;--navy:#dbe4ff;--blue:#7aa2f7;--btn:#2f5fd0;--tint:#16233f;--err:#f87171;--okbg:#12361f;--okfg:#86efac;--warnbg:#3a2a0b;--warnfg:#fcd34d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;color:var(--navy);font-weight:700;letter-spacing:-.015em}
+.sub{margin:0 0 22px;color:var(--mut);max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.stick{position:static!important;max-height:none!important}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.eh{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--surface);font-weight:700;font-size:13px;display:grid;place-items:center}
+.eh .in{margin:0;flex:1;min-width:140px}
+.chip{font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--okfg)}
+.chip.warn{background:var(--warnbg);color:var(--warnfg)}
+.two{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
+@media (max-width:640px){.two{grid-template-columns:1fr}.slot.p .frame{max-width:220px}}
+.lab{font-size:13px;font-weight:600;margin-bottom:6px}
+.frame{position:relative;border-radius:10px;overflow:hidden;background:var(--tint);border:1.5px dashed var(--line);transition:border-color .15s}
+.frame.has{border-style:solid}
+.frame.over{border-color:var(--blue);background:var(--surface)}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.pick{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;border:0;background:transparent;color:var(--blue);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:center;padding:8px}
+.pick small{font-weight:400;color:var(--mut);font-size:12px}
+.has .pick{display:none}
+.ctl{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.has+.ctl{display:flex}
+.ctl input[type=range]{flex:1;min-width:80px;accent-color:var(--blue)}
+.msg{margin:6px 0 0;font-size:12.5px;color:var(--err)}
+button,input,select{font:inherit}
+.sm{min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 13px;cursor:pointer;font-size:13px}
+.sm:hover:not(:disabled){border-color:var(--blue)}
+.sm:disabled{opacity:.4;cursor:not-allowed}
+.mv{min-width:40px;padding:6px 0}
+.add{width:100%;border-style:dashed;min-height:48px;color:var(--blue);font-weight:600;margin-bottom:14px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label.f,.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.in{width:100%;min-height:42px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;margin-bottom:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:flex;flex-direction:column;align-items:center;min-height:52px;justify-content:center;border:1px solid var(--line);border-radius:10px;font-weight:600;line-height:1.2;background:var(--surface)}
+.seg small{font-weight:400;color:var(--mut);font-size:11.5px}
+.seg input:checked+span{border-color:var(--blue);background:var(--tint);box-shadow:inset 0 0 0 1px var(--blue)}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.chk b{display:block;font-size:14px}
+.dock{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:10px 0 12px;border-top:1px solid var(--line)}
+.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--btn);color:#fff;font-weight:600;padding:13px;cursor:pointer;font-size:15px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.priv{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.stick{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.pages{display:grid;gap:12px}
+.page{container-type:inline-size;position:relative;width:100%;aspect-ratio:210/297;background:#fff;color:#0f172a;border-radius:6px;box-shadow:0 1px 3px rgba(15,23,42,.18),0 8px 24px rgba(15,23,42,.12);overflow:hidden}
+.page>*{position:absolute}
+.page .t{left:0;right:0;text-align:center}
+.page img{border:.2cqw solid #cbd5e1;object-fit:cover;background:#f1f5f9}
+.cap{text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>PDF KTP dan pas foto</h1>
+  <p class="sub">Tambahkan foto KTP depan dan pas foto 3:4 untuk tiap orang. Beberapa orang dimuat dalam satu halaman A4.</p>
+  <div class="grid">
+    <div>
+      <div id="list"></div>
+      <button class="sm add" id="add" type="button">Tambah orang</button>
+      <section class="card">
+        <span class="f" id="perl">Orang per halaman</span>
+        <div class="seg" role="radiogroup" aria-labelledby="perl">
+          <label><input type="radio" name="per" value="3"><span>3<small>KTP ukuran asli</small></span></label>
+          <label><input type="radio" name="per" value="4" checked><span>4<small>KTP ukuran asli</small></span></label>
+          <label><input type="radio" name="per" value="5"><span>5<small>sedikit lebih kecil</small></span></label>
+        </div>
+        <p class="hint">Pilih 4 jika ingin hemat kertas tanpa mengecilkan KTP.</p>
+        <label class="f" for="perlu">Keperluan (opsional)</label>
+        <input class="in" id="perlu" autocomplete="off" maxlength="60" placeholder="Contoh: pendataan anggota">
+        <label class="chk"><input type="checkbox" id="wm"><span><b>Tambah watermark pada foto KTP</b><span class="hint" style="margin:0">Disarankan bila PDF dikirim ke pihak lain. Teks: “Hanya untuk keperluan Anda”.</span></span></label>
+      </section>
+      <div class="dock">
+        <button class="go" id="go" type="button" disabled>Unduh PDF</button>
+        <p class="priv" id="st" role="status"></p>
+      </div>
+    </div>
+    <aside>
+      <div class="stick"><div class="pages" id="pages"></div><p class="cap">Pratinjau halaman A4</p></div>
+    </aside>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const MAX=15*1024*1024,MAXN=12;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const deb=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+const perN=()=>+document.querySelector('input[name=per]:checked').value;
+const wm=()=>$('#wm').checked?'Hanya untuk keperluan '+($('#perlu').value.trim()||'pendataan'):'';
+
+let hl=null;
+const heic=async f=>{
+  if(!hl)hl=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  try{await hl}catch(x){hl=null;throw x}
+  const r=await window.heic2any({blob:f,toType:'image/jpeg',quality:.9});
+  return Array.isArray(r)?r[0]:r;
+};
+
+function Slot(root,W,H,onChange){
+  const cv=root.querySelector('canvas'),ctx=cv.getContext('2d');
+  cv.width=W;cv.height=H;
+  const fr=root.querySelector('.frame'),file=root.querySelector('input[type=file]');
+  const zoom=root.querySelector('.zoom'),msg=root.querySelector('.msg');
+  let img=null,rot=0,z=1,ox=0,oy=0,drag=null;
+  const dims=()=>rot%2?[img.height,img.width]:[img.width,img.height];
+  function clamp(){
+    const[iw,ih]=dims(),s=Math.max(W/iw,H/ih)*z;
+    const mx=Math.max(0,(iw*s-W)/2),my=Math.max(0,(ih*s-H)/2);
+    ox=Math.min(mx,Math.max(-mx,ox));oy=Math.min(my,Math.max(-my,oy));return s;
+  }
+  function draw(){
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+    if(!img)return;
+    const s=clamp();
+    ctx.save();ctx.translate(W/2+ox,H/2+oy);ctx.rotate(rot*Math.PI/2);ctx.scale(s,s);
+    ctx.drawImage(img,-img.width/2,-img.height/2);ctx.restore();
+  }
+  let raf=0;
+  const soft=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;draw();onChange()})};
+  function load(f){
+    msg.textContent='';
+    if(!f)return;
+    if(/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name)){
+      msg.textContent='Mengubah foto HEIC...';
+      heic(f).then(b=>{msg.textContent='';open(b)}).catch(()=>{msg.textContent='Foto HEIC tidak bisa diubah. Simpan sebagai JPG lalu coba lagi.'});
+      return;
+    }
+    open(f);
+  }
+  function open(f){
+    if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){msg.textContent='Format tidak didukung. Gunakan JPG, PNG, atau WebP.';return}
+    if(f.size>MAX){msg.textContent='Ukuran file melebihi 15 MB. Kecilkan foto lalu coba lagi.';return}
+    const u=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{img=im;rot=0;z=1;ox=0;oy=0;zoom.value=1;fr.classList.add('has');draw();onChange();URL.revokeObjectURL(u)};
+    im.onerror=()=>{msg.textContent='Foto tidak bisa dibuka. Coba simpan ulang sebagai JPG.';URL.revokeObjectURL(u)};
+    im.src=u;
+  }
+  root.querySelector('.pick').onclick=()=>file.click();
+  root.querySelector('.chg').onclick=()=>file.click();
+  file.onchange=()=>{load(file.files[0]);file.value=''};
+  fr.addEventListener('dragover',e=>{e.preventDefault();fr.classList.add('over')});
+  fr.addEventListener('dragleave',()=>fr.classList.remove('over'));
+  fr.addEventListener('drop',e=>{e.preventDefault();fr.classList.remove('over');load(e.dataTransfer.files[0])});
+  root.querySelector('.del').onclick=()=>{img=null;fr.classList.remove('has');msg.textContent='';draw();onChange()};
+  root.querySelector('.rot').onclick=()=>{if(!img)return;rot=(rot+1)%4;ox=0;oy=0;soft()};
+  zoom.oninput=()=>{z=+zoom.value;soft()};
+  const ptr=new Map();let pd=0;
+  cv.addEventListener('pointerdown',e=>{
+    if(!img)return;cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===2){const[a,b]=[...ptr.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}
+  });
+  cv.addEventListener('pointermove',e=>{
+    const p=ptr.get(e.pointerId);if(!p)return;
+    ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===2){
+      const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(pd>0){z=Math.min(4,Math.max(1,z*d/pd));zoom.value=z}
+      pd=d;soft();return;
+    }
+    const k=W/cv.getBoundingClientRect().width;
+    ox+=(e.clientX-p.x)*k;oy+=(e.clientY-p.y)*k;soft();
+  });
+  const end=e=>{ptr.delete(e.pointerId);pd=0};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{
+    if(!img)return;e.preventDefault();
+    z=Math.min(4,Math.max(1,z+(e.deltaY<0?.08:-.08)));zoom.value=z;soft();
+  },{passive:false});
+  draw();
+  return{ready:()=>!!img,data:(q,w)=>{
+    if(!w)return cv.toDataURL('image/jpeg',q||.92);
+    const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    x.drawImage(cv,0,0);x.translate(W/2,H/2);x.rotate(-Math.PI/6);
+    x.fillStyle='rgba(15,23,42,.3)';x.font='600 '+Math.round(W*.045)+'px Inter,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
+    for(let i=-4;i<=4;i++)x.fillText(w,0,i*H*.17);
+    return c.toDataURL('image/jpeg',q||.92);
+  }};
+}
+
+const slotHTML=(t,c,b)=>`<div class="slot ${c}"><div class="lab">${t}</div><div class="frame"><canvas aria-label="Area potong ${t}"></canvas><button class="pick" type="button">${b}<small>Ketuk atau seret foto ke sini<br>JPG, PNG, WebP, HEIC, maks. 15 MB</small></button></div><div class="ctl"><button class="sm rot" type="button">Putar</button><input class="zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom ${t}"><button class="sm chg" type="button">Ganti</button><button class="sm del" type="button">Hapus</button></div><input type="file" accept="image/*,.heic,.heif" hidden><p class="msg" role="alert"></p></div>`;
+
+const entries=[];let uid=0;
+function refresh(e){
+  e.pk=e.ktp.ready()?e.ktp.data(.6,wm()):'';
+  e.pp=e.pas.ready()?e.pas.data(.6):'';
+}
+function addEntry(){
+  if(entries.length>=MAXN)return;
+  const el=document.createElement('section');el.className='card';
+  el.innerHTML=`<div class="eh"><span class="num"></span><input class="in nm" autocomplete="off" maxlength="60" placeholder="Nama (opsional)" aria-label="Nama"><span class="chip"></span><button class="sm mv up" type="button" aria-label="Naikkan urutan">▲</button><button class="sm mv dn" type="button" aria-label="Turunkan urutan">▼</button><button class="sm rm" type="button">Hapus</button></div><div class="two">${slotHTML('Foto KTP (depan)','k','Pilih foto KTP')}${slotHTML('Pas foto 3:4','p','Pilih pas foto')}</div>`;
+  const e={id:++uid,el,pk:'',pp:'',dk:'',dp:''};
+  const upd=deb(()=>{refresh(e);render()},120);
+  const ch=()=>{render();upd()};
+  e.ktp=Slot(el.querySelector('.slot.k'),1000,631,ch);
+  e.pas=Slot(el.querySelector('.slot.p'),600,800,ch);
+  e.nm=el.querySelector('.nm');e.nm.oninput=render;
+  e.chip=el.querySelector('.chip');
+  const mv=d=>{
+    const i=entries.indexOf(e),j=i+d;if(j<0||j>=entries.length)return;
+    entries.splice(i,1);entries.splice(j,0,e);
+    entries.forEach(x=>$('#list').appendChild(x.el));
+    renumber();render();
+    const b=el.querySelector(d<0?'.up':'.dn');if(!b.disabled)b.focus();
+  };
+  el.querySelector('.up').onclick=()=>mv(-1);
+  el.querySelector('.dn').onclick=()=>mv(1);
+  const rm=el.querySelector('.rm');let t=0;
+  rm.onclick=()=>{
+    if(!t){rm.textContent='Yakin hapus?';t=setTimeout(()=>{t=0;rm.textContent='Hapus'},3000);return}
+    clearTimeout(t);entries.splice(entries.indexOf(e),1);el.remove();renumber();render();
+  };
+  entries.push(e);$('#list').appendChild(el);renumber();render();
+}
+function renumber(){
+  entries.forEach((e,i)=>{e.el.querySelector('.num').textContent=i+1;e.el.querySelector('.rm').disabled=entries.length<2;e.el.querySelector('.up').disabled=i===0;e.el.querySelector('.dn').disabled=i===entries.length-1});
+  $('#add').disabled=entries.length>=MAXN;
+  $('#add').textContent=entries.length>=MAXN?'Batas '+MAXN+' orang tercapai':'Tambah orang';
+}
+
+const tgl=()=>new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const footer=(a,b)=>'Dokumen ini hanya untuk keperluan '+($('#perlu').value.trim()||'pendataan')+'. Dibuat pada '+tgl()+'. Halaman '+a+' dari '+b+'.';
+const full=e=>e.ktp.ready()&&e.pas.ready();
+const done=()=>entries.filter(full);
+const cut=s=>s.length>42?s.slice(0,41)+'...':s;
+const nameOf=(e,i)=>cut((i+1)+'. '+(e.nm.value.trim()||'Tanpa nama'));
+function geom(n){const rowH=261/n,imgH=Math.min(54,rowH-10),kw=imgH*85.6/54,pw=imgH*.75,g=5;return{rowH,imgH,kw,pw,g,x0:(210-kw-g-pw)/2,t0:22}}
+
+const px=x=>(x/2.1).toFixed(2)+'%',py=y=>(y/2.97).toFixed(2)+'%';
+let lastKey='';
+function render(){
+  const ok=done(),n=perN(),G=geom(n),pages=Math.max(1,Math.ceil(ok.length/n));
+  const key=n+'|'+$('#perlu').value+'|'+$('#wm').checked+'|'+ok.map(e=>e.id+':'+e.nm.value).join(',');
+  if(key!==lastKey){
+    lastKey=key;entries.forEach(e=>{e.dk='';e.dp=''});
+    let h='';
+    for(let p=0;p<pages;p++){
+      h+=`<div class="page"><div class="t" style="top:${py(8.5)};font-size:2cqw;font-weight:700">DOKUMEN PENDATAAN</div><div class="t" style="top:${py(15)};font-size:1.35cqw;color:#64748b">${tgl()}</div>`;
+      if(!ok.length)h+=`<div class="t" style="top:45%;font-size:1.8cqw;color:#94a3b8">Belum ada orang dengan data lengkap</div>`;
+      for(let i=0;i<n;i++){
+        const idx=p*n+i;if(idx>=ok.length)break;
+        const e=ok[idx],y=G.t0+i*G.rowH;
+        h+=`<div style="left:${px(G.x0)};top:${py(y)};font-size:1.5cqw;font-weight:600">${esc(nameOf(e,idx))}</div><img id="k${e.id}" alt="" style="left:${px(G.x0)};top:${py(y+6)};width:${px(G.kw)};height:${py(G.imgH)}"><img id="p${e.id}" alt="" style="left:${px(G.x0+G.kw+G.g)};top:${py(y+6)};width:${px(G.pw)};height:${py(G.imgH)}">`;
+      }
+      h+=`<div class="t" style="top:${py(289)};font-size:1.3cqw;color:#64748b">${esc(footer(p+1,pages))}</div></div>`;
+    }
+    $('#pages').innerHTML=h;
+  }
+  ok.forEach(e=>{
+    const a=$('#k'+e.id),b=$('#p'+e.id);
+    if(a&&e.pk&&e.dk!==e.pk){a.src=e.pk;e.dk=e.pk}
+    if(b&&e.pp&&e.dp!==e.pp){b.src=e.pp;e.dp=e.pp}
+  });
+  entries.forEach(e=>{
+    const k=e.ktp.ready(),p=e.pas.ready();
+    e.chip.className='chip '+(k&&p?'ok':(k||p)?'warn':'');
+    e.chip.textContent=k&&p?'Lengkap':k?'Kurang pas foto':p?'Kurang foto KTP':'Belum diisi';
+  });
+  const bad=entries.length-ok.length;
+  $('#go').disabled=!ok.length;
+  $('#go').textContent=ok.length?'Unduh PDF ('+ok.length+' orang, '+pages+' halaman)':'Unduh PDF';
+  $('#st').textContent=ok.length?(ok.length+' orang siap dicetak'+(bad?'. '+bad+' belum lengkap dan tidak ikut dicetak.':'.')):'Lengkapi foto KTP dan pas foto minimal satu orang.';
+}
+const all=deb(()=>{entries.forEach(refresh);render()},200);
+$('#perlu').oninput=()=>{render();all()};
+$('#wm').onchange=()=>{entries.forEach(refresh);render()};
+document.querySelectorAll('input[name=per]').forEach(r=>r.onchange=render);
+$('#add').onclick=addEntry;
+
+$('#go').onclick=()=>{
+  if(!window.jspdf){$('#st').textContent='Pustaka PDF gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.';return}
+  const ok=done(),n=perN(),G=geom(n),pages=Math.ceil(ok.length/n),w=wm();
+  const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+  for(let p=0;p<pages;p++){
+    if(p)d.addPage();
+    d.setTextColor(15,23,42);d.setFont('helvetica','bold');d.setFontSize(12);
+    d.text('DOKUMEN PENDATAAN',105,13,{align:'center'});
+    d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(100,116,139);
+    d.text(tgl(),105,18.5,{align:'center'});
+    for(let i=0;i<n;i++){
+      const idx=p*n+i;if(idx>=ok.length)break;
+      const e=ok[idx],y=G.t0+i*G.rowH;
+      d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(15,23,42);
+      d.text(nameOf(e,idx),G.x0,y+4);
+      d.addImage(e.ktp.data(.92,w),'JPEG',G.x0,y+6,G.kw,G.imgH);
+      d.addImage(e.pas.data(.92),'JPEG',G.x0+G.kw+G.g,y+6,G.pw,G.imgH);
+      d.setDrawColor(203,213,225);d.setLineWidth(.25);
+      d.rect(G.x0,y+6,G.kw,G.imgH);d.rect(G.x0+G.kw+G.g,y+6,G.pw,G.imgH);
+    }
+    d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(100,116,139);
+    d.text(footer(p+1,pages),105,291,{align:'center'});
+  }
+  const nm=ok.length===1?ok[0].nm.value.trim():'';
+  const fn=(nm||ok.length+'_orang').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')||'data';
+  d.save('KTP_'+fn+'.pdf');
+};
+addEntry();
+</script>
+</body>
+</html>
