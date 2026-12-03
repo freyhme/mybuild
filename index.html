@@ -233,6 +233,12 @@ const $=s=>document.querySelector(s);
 if(matchMedia('(min-width:901px)').matches)$('#pv').open=true;
 const MAX=15*1024*1024,MAXN=Infinity;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtHp=v=>{
+  let d=v.replace(/\D/g,''),p=/^\s*\+/.test(v);
+  if(d.startsWith('62')){d='0'+d.slice(2).replace(/^0+/,'');p=false}
+  d=d.slice(0,15);
+  return (p?'+':'')+(d?d.match(/.{1,4}/g).join('-'):'');
+};
 const deb=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
 const PAPER={a4:[210,297],f4:[215,330]};
 const paper=()=>PAPER[document.querySelector('input[name=paper]:checked').value];
@@ -452,7 +458,7 @@ function refresh(e){
 function addEntry(){
   if(entries.length>=MAXN)return;
   const el=document.createElement('section');el.className='card';
-  el.innerHTML=`<div class="eh"><span class="num"></span><input class="in nm" autocomplete="off" maxlength="60" placeholder="Nama (opsional)" aria-label="Nama"><button class="tg" type="button" aria-expanded="true" aria-label="Ciutkan data orang ini"><span class="th"><img class="t1" alt=""><img class="t2" alt=""></span><span class="ch">▴</span></button><details class="mn"><summary aria-label="Menu orang">⋯</summary><div class="ml"><button class="sm up" type="button">Naikkan</button><button class="sm dn" type="button">Turunkan</button><button class="sm sw" type="button">Tukar KTP ↔ pas foto</button><button class="sm rm" type="button">Hapus orang</button></div></details></div><p class="dup" hidden></p><div class="two">${slotHTML('Foto KTP (depan)','k','Pilih foto KTP')}${slotHTML('Pas foto 3:4','p','Pilih pas foto')}</div><details class="ket"><summary>Tambah keterangan</summary><p class="lab">Jabatan</p><input class="in jb" maxlength="40" autocomplete="off" placeholder="Contoh: Ketua, Sekretaris, Anggota" aria-label="Jabatan"><p class="lab">No. HP</p><input class="in hp" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="Contoh: 0812 3456 7890" aria-label="No. HP"><p class="lab">Ukuran baju</p><div class="chips" role="group" aria-label="Ukuran baju"><button type="button" class="chip" aria-pressed="false">S</button><button type="button" class="chip" aria-pressed="false">M</button><button type="button" class="chip" aria-pressed="false">L</button><button type="button" class="chip" aria-pressed="false">XL</button><button type="button" class="chip" aria-pressed="false">XXL</button></div><p class="lab">Catatan</p><input class="in kn" maxlength="40" autocomplete="off" placeholder="Contoh: lengan panjang" aria-label="Catatan"><p class="hint kc"></p></details>`;
+  el.innerHTML=`<div class="eh"><span class="num"></span><input class="in nm" autocomplete="off" maxlength="60" placeholder="Nama (opsional)" aria-label="Nama"><button class="tg" type="button" aria-expanded="true" aria-label="Ciutkan data orang ini"><span class="th"><img class="t1" alt=""><img class="t2" alt=""></span><span class="ch">▴</span></button><details class="mn"><summary aria-label="Menu orang">⋯</summary><div class="ml"><button class="sm up" type="button">Naikkan</button><button class="sm dn" type="button">Turunkan</button><button class="sm sw" type="button">Tukar KTP ↔ pas foto</button><button class="sm rm" type="button">Hapus orang</button></div></details></div><p class="dup" hidden></p><div class="two">${slotHTML('Foto KTP (depan)','k','Pilih foto KTP')}${slotHTML('Pas foto 3:4','p','Pilih pas foto')}</div><details class="ket"><summary>Tambah keterangan</summary><p class="lab">Jabatan</p><input class="in jb" maxlength="40" autocomplete="off" placeholder="Contoh: Ketua, Sekretaris, Anggota" aria-label="Jabatan"><p class="lab">No. HP</p><input class="in hp" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="Contoh: 0812-3456-7890" aria-label="No. HP"><p class="lab">Ukuran baju</p><div class="chips" role="group" aria-label="Ukuran baju"><button type="button" class="chip" aria-pressed="false">S</button><button type="button" class="chip" aria-pressed="false">M</button><button type="button" class="chip" aria-pressed="false">L</button><button type="button" class="chip" aria-pressed="false">XL</button><button type="button" class="chip" aria-pressed="false">XXL</button></div><p class="lab">Catatan</p><input class="in kn" maxlength="40" autocomplete="off" placeholder="Contoh: lengan panjang" aria-label="Catatan"><p class="hint kc"></p></details>`;
   const e={id:++uid,el,pk:'',pp:'',dk:'',dp:'',sz:''};
   const upd=deb(()=>{refresh(e);render()},120);
   const ch=()=>{render();upd();sv();checkDup()};
@@ -470,7 +476,18 @@ function addEntry(){
   chipEls.forEach(c=>c.onclick=()=>{e.sz=e.sz===c.textContent?'':c.textContent;e.kUpd();render();sv()});
   e.kn.oninput=()=>{e.kUpd();render();sv()};
   e.jb.oninput=()=>{e.kUpd();render();sv()};
-  e.hp.oninput=()=>{const v=e.hp.value.replace(/[^\d+\-() ]/g,'');if(v!==e.hp.value)e.hp.value=v;e.kUpd();render();sv();checkDup()};e.nm.oninput=()=>{render();sv()};
+  e.hp.oninput=()=>{
+    const raw=e.hp.value,pos=e.hp.selectionStart,f=fmtHp(raw);
+    let n=raw.slice(0,pos).replace(/\D/g,'').length;
+    if(raw.replace(/\D/g,'').startsWith('62')&&n>=2)n--;
+    n=Math.min(n,f.replace(/\D/g,'').length);
+    if(f!==raw){
+      e.hp.value=f;
+      let c=0,i=0;while(i<f.length&&c<n){if(/\d/.test(f[i]))c++;i++}
+      try{e.hp.setSelectionRange(i,i)}catch(x){}
+    }
+    e.kUpd();render();sv();checkDup();
+  };e.nm.oninput=()=>{render();sv()};
   e.tg=el.querySelector('.tg');e.folded=false;
   e.fold=on=>{
     if(on&&!full(e))on=false;
@@ -757,7 +774,7 @@ async function buildPdf(){
       const r2=document.querySelector('input[name=paper][value="'+d.paper+'"]');if(r2)r2.checked=true;
       for(const s of d.es.slice(0,MAXN)){
         addEntry();const e=entries[entries.length-1];
-        e.nm.value=s.nm||'';e.jb.value=s.jb||'';e.hp.value=s.hp||'';e.sz=s.sz||'';e.kn.value=s.kt||'';e.kUpd();
+        e.nm.value=s.nm||'';e.jb.value=s.jb||'';e.hp.value=fmtHp(s.hp||'');e.sz=s.sz||'';e.kn.value=s.kt||'';e.kUpd();
         if(s.k)await e.ktp.restore(s.k);
         if(s.p)await e.pas.restore(s.p);
       }
